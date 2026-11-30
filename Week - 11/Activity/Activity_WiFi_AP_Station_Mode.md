@@ -70,8 +70,11 @@ A technician installing a barn controller needs to see, at a glance, whether the
 
 > **Schematic:**
 >
-> _[Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.]_
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zlZRbj5swEEb_SjTPZmVzyQa_VbvVKuplozZ9aRVFBgzrCDA1htyU_74yTcRFgWofYcbfsQ9jzhBLlTENFITUVihUWAltlbqKhAQENVelkDlQgiBnGQcK346zpVzPrq2AIFScaR4BBRvbc4sQi7hrvKDYpa7_QNzFb0BQFdGgyV6s8Zx6hDr2gzcnpimQTEVL08TLwrGt0rEKEZp9hDIrZM5zXQL9cwZhen4RQKCPhdlUsxIQHIASjBEcgc4xAiU1UIwgZQFPgcJPZ7ZaPr0CgkLJogR6voxTL-gKCrelfwxUnLS8lF9pluP-wxH7xiOLDvHr52fSwUEoU6mAguIRXBDEqSiAxiwteQen8ZvAQdjiFC9FqaW6MhuWYTp3mT96RPmWlUCJh0dxzuNjJFkHl-S307lkeDq_A3r5_mz3Xd4H1DuB83pSn43H9Nkf1hd7Oqp8_H99_n199sf0eexw2DExpa893UAfGde3QbAXincGfr8Nq9Mp4XNAwBobg2kpzPUyXoK22o6uqX4y1Ru_nfD99m9eO3m67yf3134ZJLdjY6qrsWRVM5ng3dSeSS-5udfm9ctq-Uqcsdy6Tvxdeurntp_-not2DiddeDgPlB33k_trhy7aGZh04WVxjDGf2vOUC7efu0EQVqWW2ZOMONC8SlNTzhOgwFRUidz8OlMRKKZEM0gbBEGTXTClrzO3q7KCq-bhcnkH)
 >
+>Activity 1: Dual-Interface Status Monitor Schematic:
+>
+>![ESP32-PICO connected to two LEDs through separate 220 ohm resistors on GPIO13 and GPIO14, showing AP and STA connection status, with both LED cathodes connected to GND.](image.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -82,8 +85,8 @@ A technician installing a barn controller needs to see, at a glance, whether the
 >
 > | Connection | Pin type needed | Your pin |
 > |---|---|---|
-> | AP LED, "a phone is joined" (through a 220 Ω resistor; LED cathode → GND) | Digital output | ___ |
-> | STA LED, "online through the router" (through a 220 Ω resistor; LED cathode → GND) | Digital output | ___ |
+> | AP LED, "a phone is joined" (through a 220 Ω resistor; LED cathode → GND) | Digital output | 13 |
+> | STA LED, "online through the router" (through a 220 Ω resistor; LED cathode → GND) | Digital output | 14 |
 
 Set `WiFi.mode(WIFI_AP_STA)`. Set the access point's address to **`192.168.6.1`** with `WiFi.softAPConfig()`, then start the access point `"Barn-<your initials>"` on `AP_CHANNEL = 1` with `WiFi.softAP()`, and check both return values. Then join your router with `WiFi.begin()`, with **no** blocking `while` loop. Notice changes on both sides:
 - **ESP32:** write one event function that handles `ARDUINO_EVENT_WIFI_STA_GOT_IP`, `ARDUINO_EVENT_WIFI_STA_DISCONNECTED`, `ARDUINO_EVENT_WIFI_AP_STACONNECTED` and `ARDUINO_EVENT_WIFI_AP_STADISCONNECTED` by only setting `volatile` flags (and saving the disconnect reason).
@@ -102,6 +105,8 @@ Test it: join the AP from your second device, then switch your router or hotspot
 >
 > Evidence: _(video of both LEDs as a device joins and the router is switched off and on; Serial Monitor screenshot showing both interfaces' details, the channel move and the router being lost and regained while the AP stays up)_
 >
+>A copy of my code Activity 1: https://wokwi.com/projects/481920824866523137
+
 **Check yourself:**
 - [ ] Pin table filled in with pins that follow the pin rules, and the same pins used in both the schematic and the code constants
 - [ ] Schematic drawn in Circuit Studio using every component listed above, pasted into the Schematic box with its share link
@@ -129,8 +134,11 @@ A shared workshop's light can be switched by anyone on the building's Wi-Fi. The
 
 > **Schematic:**
 >
-> _[Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.]_
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zjdJdb5swFAbgvxK916aygaaJ76Z2qqJ9NNq6m01RZIxLXQFmtkmWRvz3ySQZJFqn3foczsN77D2ejK2EB4c2PpLaylb7yPk21wYEG2WdNjU4I6hFpcDxaTdZmMfJsRUE0irhVQ6OmMbTiLGIpY90xmnK0_kVS2ffQdA2-UVTPAtNSczj9Gp-nYamzAibL0KTck0SRy6JGi3Df0hTNaZWtXfgP_bQoecbA4HfNeGn-i9B8AucUUqwA59SAms8OCUoRaZKcHxNJsvF7QMIGmsaB77v3lY7coTk2s13mX0qBq9URy1K0gPH4pPHZiPx4_s7NuIgTWksOKzK0Y0ET581zeQgWOW088YemX58YJK_Ml_OEPNcOXB2TcdCcnOTGzESivqUIWWXGeaj2fef7-LxxroVwVZbNbqK7Vq2r6-FmoJA9DEvQjXh4hGWPVSHpYbqu1A9kSCowuC6Lcs_Ebbrn_UmqcvtOXI-5sMFMqQO1eV_IHYjTEFf_pWEnSH9OwzH98vFA0veJFYEsnXeVLcmV4ez0FkX4BA2b3UdXnqpMyus7re7Ish6phHWH1_rS1s1yh4uovsN)
 >
+>Activity 2: One Web Server, Two Doors Schematic:
+>
+>![ESP32-PICO connected to one LED through a 220 ohm resistor on GPIO13, with the LED cathode connected to GND.](image-1.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -141,7 +149,7 @@ A shared workshop's light can be switched by anyone on the building's Wi-Fi. The
 >
 > | Connection | Pin type needed | Your pin |
 > |---|---|---|
-> | Workshop light LED (through the 220 Ω resistor; LED cathode → GND) | Digital output | ___ |
+> | Workshop light LED (through the 220 Ω resistor; LED cathode → GND) | Digital output | 13 |
 
 Run `WIFI_AP_STA` with an access point `"Workshop-<your initials>"` at `192.168.6.1`, and one `WebServer`. Write `bool cameFromAP()` using `server.client().localIP()`. Routes:
 - `/` says which network the visitor came through (with the matching microcontroller address), shows the light state and whether control is locked, and has a **Toggle light** form (POST) and a link to `/admin`
@@ -157,6 +165,8 @@ Test from both doors: a device on the AP and a laptop (or phone) on your router.
 >
 > Evidence: _(screenshots from both devices showing the "came through" line; the router-side device getting `403` on `/admin`; the router-side toggle working while unlocked and getting `Locked by the supervisor` while locked; video of the LED)_
 >
+>A copy of my code Activity 2: https://wokwi.com/projects/481927546766945281
+
 **Check yourself:**
 - [ ] Pin table filled in with pins that follow the pin rules, and the same pins used in both the schematic and the code constants
 - [ ] Schematic drawn in Circuit Studio using every component listed above, pasted into the Schematic box with its share link
@@ -184,8 +194,11 @@ A water-level gauge in a pump shed logs to the cloud for the council's office, a
 
 > **Schematic:**
 >
-> _[Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.]_
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zjZNdb5swFIb_SnWuTWVj8oHvpnaqom1ttKWbtKmqDDiJO7CpbZKlUf77ZEoEZCTaJZzj5znHvOxhqU3BHTCQ2gWpNGklXWBdlUkNCDbCWKkVMIJA8UIAgy-7q5leXDWtgCA1gjuRAYMQh-OAkIBECzxlOGJRfE2i6U9AUJXZSVMYL_CIhSM2iq7JNPZNieYmm_kmYUsaBpYGpUz9HKkuSq2EchbYrz1I3_NIAIHblX6o-iQg-AOMYIxgB2yMERjtgGEEOU9EDgy-0av57OYBEJRGlxbY_nDeekCNKH228S4xy1Xry0VjC2j0riPh0UemHePnj7eko4NU59oAAyMyOCBY5rIEtuS5FR2dw2uJk7TVGWGlddo0ztrlnXTQ-bVn1OvCAiMjfFZHJ5NM845upY7bReR0u7gjuru_Dft3OSzYynUUu3UrKLUTykldCCeapUb03RQOmuYPi6GlMMbn15q4cT7-zVvrJk3phja642cbDcSEfqfkf_biL0s-oZOBizviw3gAf3d_ewH_hGArjegEffucVm9vKzEGBLwO0UlKSv9b-TglbbWNrK9-8NWjv0329vlVbajKt31y_-ynE3IbF1-dnyObDdcr_HJpZtIj1_-zf303nz0Qeo67DichV8s-t03Yv9xuEi5OXJHX17WSl8j0hNwm4CI5q_LNyupL5B_n72Laxz4hSCvrdHGjMwFMVXnuy2oFDLjJKqm8KJeJ4UbWOXpCkNTokhvXRO6lKkph6ofD4S8)
 >
+>Activity 3: Local Dashboard and Cloud Logging Schematic:
+>
+>![ESP32 connected to a potentiometer with its middle leg (wiper) on GPIO8 and outer legs connected to 3.3V and GND, plus a cloud status LED on GPIO13 through a 220 ohm resistor, with its cathode connected to GND.](image-2.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -196,8 +209,8 @@ A water-level gauge in a pump shed logs to the cloud for the council's office, a
 >
 > | Connection | Pin type needed | Your pin |
 > |---|---|---|
-> | Potentiometer wiper (outer legs → 3.3V and GND) | Analog input (ESP32: **ADC1 only**; Pico: GP26-28) | ___ |
-> | Cloud LED (through the 220 Ω resistor; LED cathode → GND) | Digital output | ___ |
+> | Potentiometer wiper (outer legs → 3.3V and GND) | Analog input (ESP32: **ADC1 only**; Pico: GP26-28) | 8 |
+> | Cloud LED (through the 220 Ω resistor; LED cathode → GND) | Digital output | 13 |
 
 Run `WIFI_AP_STA` with an access point `"Gauge-<your initials>"` at `192.168.6.1`. Then:
 - read the potentiometer every `READ_INTERVAL = 500` ms into a variable
@@ -212,6 +225,8 @@ Test: watch rows arrive in **Table Editor → ap_sta_log**, then switch the rout
 >
 > Evidence: _(video of the dashboard on a device joined to the AP while you turn the potentiometer, before and during a router outage; screenshot of the `ap_sta_log` rows; Serial Monitor showing saves and skipped readings)_
 >
+>A copy of my code Activity 3: https://wokwi.com/projects/482009298386749441
+
 **Check yourself:**
 - [ ] Pin table filled in with pins that follow the pin rules, and the same pins used in both the schematic and the code constants
 - [ ] Schematic drawn in Circuit Studio using every component listed above, pasted into the Schematic box with its share link
@@ -235,8 +250,11 @@ The council noticed gaps in the gauge's data whenever the shed's internet droppe
 
 > **Schematic:**
 >
-> _[Schematic image placeholder: reuse your Task 3 schematic (same circuit), then paste the exported image and share link here.]_
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zjZNdb5swFIb_SnWuTWVj8oHvpnaqom1ttKWbtKmqDDiJO7CpbZKlUf77ZEoEZCTaJZzj5znHvOxhqU3BHTCQ2gWpNGklXWBdlUkNCDbCWKkVMIJA8UIAgy-7q5leXDWtgCA1gjuRAYMQh-OAkIBECzxlOGJRfE2i6U9AUJXZSVMYL_CIhSM2iq7JNPZNieYmm_kmYUsaBpYGpUz9HKkuSq2EchbYrz1I3_NIAIHblX6o-iQg-AOMYIxgB2yMERjtgGEEOU9EDgy-0av57OYBEJRGlxbY_nDeekCNKH228S4xy1Xry0VjC2j0riPh0UemHePnj7eko4NU59oAAyMyOCBY5rIEtuS5FR2dw2uJk7TVGWGlddo0ztrlnXTQ-bVn1OvCAiMjfFZHJ5NM845upY7bReR0u7gjuru_Dft3OSzYynUUu3UrKLUTykldCCeapUb03RQOmuYPi6GlMMbn15q4cT7-zVvrJk3phja642cbDcSEfqfkf_biL0s-oZOBizviw3gAf3d_ewH_hGArjegEffucVm9vKzEGBLwO0UlKSv9b-TglbbWNrK9-8NWjv0329vlVbajKt31y_-ynE3IbF1-dnyObDdcr_HJpZtIj1_-zf303nz0Qeo67DichV8s-t03Yv9xuEi5OXJHX17WSl8j0hNwm4CI5q_LNyupL5B_n72Laxz4hSCvrdHGjMwFMVXnuy2oFDLjJKqm8KJeJ4UbWOXpCkNTokhvXRO6lKkph6ofD4S8)
 >
+>Activity 4: Offline Queue Circuit Schematic:
+>
+>>![ESP32 connected to a potentiometer with its middle leg (wiper) on GPIO8 and outer legs connected to 3.3V and GND, plus a cloud status LED on GPIO13 through a 220 ohm resistor, with its cathode connected to GND.](image-2.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -247,8 +265,8 @@ The council noticed gaps in the gauge's data whenever the shed's internet droppe
 >
 > | Connection | Pin type needed | Your pin |
 > |---|---|---|
-> | Potentiometer wiper (outer legs → 3.3V and GND) | Analog input (ESP32: **ADC1 only**; Pico: GP26-28) | ___ |
-> | Cloud LED (through the 220 Ω resistor; LED cathode → GND) | Digital output | ___ |
+> | Potentiometer wiper (outer legs → 3.3V and GND) | Analog input (ESP32: **ADC1 only**; Pico: GP26-28) | 8 |
+> | Cloud LED (through the 220 Ω resistor; LED cathode → GND) | Digital output | 13 |
 
 Starting from your Task 3 sketch:
 - add a `struct LevelReading { int potValue; unsigned long uptimeSeconds; }` and a circular buffer of `QUEUE_SIZE = 10` readings with `queueHead` and `queueCount`
@@ -262,6 +280,8 @@ Test: switch the router off for **3 minutes** (6 readings), then back on. Then d
 >
 > Evidence: _(screenshots of the dashboard during an outage showing the queue growing; the `ap_sta_log` table after reconnecting, showing the late rows with `buffered = true` and their `uptime_s` values in order; the dashboard after the 7-minute outage showing readings dropped (about 4, depending on timing))_
 >
+>A copy of my code Activity 4: https://wokwi.com/projects/482017895719519233
+
 **Check yourself:**
 - [ ] Pin table filled in with pins that follow the pin rules, and the same pins used in both the schematic and the code constants
 - [ ] Schematic drawn in Circuit Studio using every component listed above, pasted into the Schematic box with its share link
@@ -289,8 +309,11 @@ A company sells a smart doorbell chime. Customers can't edit code, so the chime 
 
 > **Schematic:**
 >
-> _[Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.]_
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zfZJfb9owFMW_CjrPTmUnGSV-m9qpQvtTtLGXTQg5iaGuktizHRhFfPfJGSgJGnu07_H53Xt8j9hoWwsPDqV9VChbtMpHzrel0iDYSeuUbsAZQSNqCY7Ph8lcLydnKQgKK4WXJThiGk8jxiKWLumM05Sn2R1LZz9A0JryShRnS0Y5Yzye3SVZGkS5FracB5F0Jokjl0RGFaGPQtdGN7LxDvznESpovjMQ-IMJTXUvQfAbnFFKcACfUgKrPTglqEQuK3B8SyaL-cMzCIzVxoEfT7epJ3IGFWuXHXK72fa8Sp5pUZL-xbH4wmOzAfHTh0c2wKHQlbbgsLLEiWBTKQO-EZWTA5ynL4rmRY-z0inntT0zO1ZgJv9kfh0R9UvtwNk7ehOX3N-XWgxw2-YyXcqup8sGoKcvj_E4yyFgRbBXVg5-bL8u2re3rZyCQHRpXI1rwn6EXPK-2mcfqu9D9cLvv2i__tXskqbaj53Hbz9eOfdzh-rilrPdCb2lr__rmY2cu8UM10-L-TNLxr4rgqJ1XtcPupTgTVtVodxswSFs2aom7Hulcius6sJbEeSdtxHWn3N-bWsjbXc4nf4A)
 >
+>Activity 5 - Wi-Fi Provisioning Portal Circuit Schematic:
+>
+>![ESP32-PICO connected to a status LED through a 220Ω resistor, with the LED cathode connected to GND and the anode connected to GPIO13.](image-3.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -301,7 +324,7 @@ A company sells a smart doorbell chime. Customers can't edit code, so the chime 
 >
 > | Connection | Pin type needed | Your pin |
 > |---|---|---|
-> | Status LED (through the 220 Ω resistor; LED cathode → GND) | Digital output | ___ |
+> | Status LED (through the 220 Ω resistor; LED cathode → GND) | Digital output | 13 |
 
 Write a provisioning **state machine** with `enum ProvisionState { STATE_TRY_SAVED, STATE_PORTAL, STATE_TESTING, STATE_ONLINE }`:
 - **Start-up:** load `ssid` and `password` from flash (ESP32: `Preferences`; Pico 2 W: `EEPROM`, with a marker value and `EEPROM.commit()` after every save). If an SSID is saved, try it in Station mode (`STATE_TRY_SAVED`); after `CONNECT_TIMEOUT = 15000` ms without connecting, open the portal. If nothing is saved, open the portal straight away.
@@ -317,6 +340,8 @@ Test, in this order: (1) a wrong password, (2) the right password, (3) restart t
 >
 > Evidence: _(video of the full flow on your phone: the portal opening by itself, the wrong-password message, the successful connection with the new IP, and the setup network disappearing; Serial Monitor screenshots of all four tests)_
 >
+>A copy of my code Activity 5: https://wokwi.com/projects/482095570228382721
+
 **Check yourself:**
 - [ ] Pin table filled in with pins that follow the pin rules, and the same pins used in both the schematic and the code constants
 - [ ] Schematic drawn in Circuit Studio using every component listed above, pasted into the Schematic box with its share link
@@ -347,8 +372,11 @@ A market garden wants greenhouse controllers it can install without a laptop. Ea
 
 > **Schematic:**
 >
-> _[Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.]_
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zlZZdb5swFIb_SnWuobKBkOC7Lpm6aFtXbVkvNlUVHyZxCpjahiyp8t8n07R8DFh6GWy_zznvax_lGWIuUl8BAcaVGTIRFkyZUhUR42BASYVkPAOCDcj8lAKBr_uLJV9dnLaCAaGgvqIRELCQ5ZoYm9hZoRlBDnG8S-zMfoEBRR51NlneCiOCXeJMLjFy9KaA-yJa6k1U5rZlStvMWajrCHma84xmSgL5_QxM7_mJwQC1z3VR1Ukw4A8QjJABeyAuMkBwBQQZkPgBTYDAD_vidjn_BgbkgucSyPNxmHo0TqDwQXr7QMTrmpfQE820nRcctl55eNYgfvm4wA0chDzhAggIGsHRgDhhOZDYTyRt4BTaMBSENU5QyaTi4sSsWJpp9zK_t4h8k0ogeIIGcfZ0GnG_gVtnr905uNud1wBd3yystpf9gKfYT7maNuIqlOJZpxtr0tvNh9VNr4NB4oePeqFI9DaWKbPIhz3NCpWmVWqDEVpoKELr3RE-edvEWsv_R-j1R2i9L0LpiTRrXtB_I6y760SIz4mwmExZ7Lk1INoojF8Qk5N_ttXz5BafVmcBDjwut4r2dVB5pDtwBjqwzwFs4kN62IgaUIahXdovDGfabcGaNhj2nX1WExmiKN7ve5p4A7gDPTjD-vcG7JigjdG3ewiLw2FNdR5-dSc7cyPXg1bfzqBerYeYXr3Sq6_8etbtHp6y0s6SXVu5ffZzR7keIHr1dkhZlD5fo-1YzbilXE14_fn6dvkN20O6MxwqliRt3foB9nlRT4NRL2i6W-M4bSu3z3a9qF_iqBelrbjcWmM1j3nhDOni0mWTWVf3bf72eVG_vNGKZ09SUJa3leuxoM_ezecd7frRjWrjIjzsH5Mx7cXV6mrYkEE_hCdRGsdjytc3i-7teHvGo1UrV7pZ6o15PZbhrK17b0BYSMXTOY8okKxIEr2crYGAL6KCZfqPUMIC4QtWDYN7A4JKO_eFOs2NbZHmVFQ_jse_)
 >
+>Activity 6 - Greenhouse Controller Circuit Schematic:
+>
+>![ESP32-PICO connected to a 3-pin DHT11 temperature and humidity sensor (OUT to GPIO4, + to 3.3V, - to GND), a Wi-Fi status LED on GPIO13 and a cloud status LED on GPIO14, each through a 220Ω resistor with cathodes connected to GND, and a factory reset push button on GPIO18 with its other leg connected to GND.](image-4.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -359,10 +387,10 @@ A market garden wants greenhouse controllers it can install without a laptop. Ea
 >
 > | Connection | Pin type needed | Your pin |
 > |---|---|---|
-> | DHT11 OUT/DATA (+ → 3.3V, − → GND) | Digital input/output | ___ |
-> | Wi-Fi status LED (through a 220 Ω resistor; LED cathode → GND) | Digital output | ___ |
-> | Cloud LED (through a 220 Ω resistor; LED cathode → GND) | Digital output | ___ |
-> | Factory reset button (other leg → GND, `INPUT_PULLUP`) | Digital input | ___ |
+> | DHT11 OUT/DATA (+ → 3.3V, − → GND) | Digital input/output | 4 |
+> | Wi-Fi status LED (through a 220 Ω resistor; LED cathode → GND) | Digital output | 13 |
+> | Cloud LED (through a 220 Ω resistor; LED cathode → GND) | Digital output | 14 |
+> | Factory reset button (other leg → GND, `INPUT_PULLUP`) | Digital input | 18 |
 
 Requirements:
 - **Always-on access point:** `"Greenhouse-<your initials>"` at `192.168.6.1` in `WIFI_AP_STA`. It is **never** closed, so the local dashboard is always available.
@@ -378,6 +406,8 @@ Requirements:
 >
 > Evidence: _(video showing: first-time setup through the captive portal, the dashboard on a phone joined to the AP, a router outage with the queue growing and then uploading, `/setup` refused from the router side, and a factory reset returning to setup mode; screenshots of the `ap_sta_log` rows including buffered ones, and the Serial Monitor)_
 >
+>A copy of my code Activity 6: https://wokwi.com/projects/482108410361684993
+
 **Check yourself:**
 - [ ] Pin table filled in with pins that follow the pin rules, and the same pins used in both the schematic and the code constants
 - [ ] Schematic drawn in Circuit Studio using every component listed above, pasted into the Schematic box with its share link
@@ -480,30 +510,30 @@ Answer these in your own words before moving on:
 
 1. In `WIFI_AP_STA` mode the microcontroller has two IP addresses. Explain why, and give one situation where each address is the one you'd type into a browser. On your board, are the two MAC addresses the same or different?
    ```
-
+   In WIFI_AP_STA mode, the ESP32 has two IP addresses because it is using both AP and STA at the same time, so each mode needs its own IP address. The AP IP (192.168.6.1) is used to access the setup page when connected directly to the ESP32's Wi-Fi, while the STA IP is used to access the dashboard through the home Wi-Fi network. The two MAC addresses are different.
 
    ```
 
 2. You asked for the access point on channel 1, but the Serial Monitor shows channel 11. Explain what happened, what the phones joined to the AP may have noticed, and how you could avoid it.
    ```
-
+   The ESP32 was asked to use channel 1, but when it connected to the home Wi-Fi, the router's channel 11 took priority because AP and STA share the same radio. Phones connected to the ESP32's AP may have experienced a brief disconnection while the channel changed. To avoid this, we could set the home router to channel 1 so both use the same channel.
 
    ```
 
 3. A user complains: "Your device is online and uploading to the cloud, so why does my phone say No internet when I join its network?" Write a short, clear reply for them.
    ```
-
+   Your phone shows "No internet" because the ESP32's AP is only used to connect to and control the device not to provide internet access. The ESP32 uses its STA connection to the home router to access the internet and upload readings to the cloud.
 
    ```
 
 4. In the offline-first logger, why is the queue sent one row every 3 seconds rather than all at once? Why does each row carry `uptime_s` and `buffered` when Supabase already adds `created_at`?
    ```
-
+   The queue sends one row every 3 seconds to avoid sending too many requests at once and overloading the server. `uptime_s` records when the reading was taken, while buffered shows whether it was stored offline and uploaded later. Supabase's created_at records when the row was uploaded, not when the reading was taken.
 
    ```
 
 5. Describe the provisioning state machine's four states and what moves it between them. Why must the details only be saved after the test succeeds, and why does the access point need to stay up during the test?
    ```
-
+   The four states are STATE_TRY_SAVED, which tries the saved Wi-Fi details. STATE_PORTAL, where the user enters new Wi-Fi details. STATE_TESTING, which tests if the connection works and STATE_ONLINE, when the ESP32 successfully connects. If the connection fails, it goes back to the portal so the user can try again. We only save the new details after the test succeeds so we don't replace working details with incorrect ones. The AP also needs to stay on so the user can still access the setup page if the connection fails.
 
    ```
