@@ -23,8 +23,11 @@ A workshop bench needs two LEDs to flash different patterns, one fast and one sl
 
 > **Schematic:**
 >
-> _[Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.]_
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zlZRbj5swEIX_SjTPZmUDCcFv1W61inrZqN2-tIoiLg7ryNisbTZNovz3yiQVkEKqfYQZn2_m-MARNkqXiQUKXFkv4zqrufWMrXOuAMEb04YrCZQgkEnJgMKX_WShnieXVkCQaZZYlgMFH_szjxCPhM94TnFIw_iOhPOfgKCu8l6T7-HZMw6pH1KC7-I4ck2pSnS-cE3MVIHvmcCreObmyFRZKcmkNUB_HYG7nh8EENh95YZqTgKC30AJxgj2QGcYgVYWKEYgkpQJoPA9mCwX90-AoNKqMkCPp3HqCV1A2drE-1RvipYn2IUWzc60EA_gPn98IB0WZEooDRQ0y-GEYCN4BXSTCMM6LItfOE6zlqWZ4cYqfQZOwzMwiAeA33o49VIaoGSKR1lBFOUq6bAKedlrPr3ey486oMevD37fxWGArG1ZNl6NGRf4w8b57zbuNd4KvzD_NS4YMs5_n3Em1qXsBuIf49q9ro0j48atEOy4Zp2Q79ZZfTgUbAYIksaKq5BU7pNypqRttY2rq35w1b_8NtW79at8C6TY9ZX7Zz9dKbeBcdXlmPKcZJYL0Vdu72do5jYpN2dm5a4gm7Kv3D97PXN7Vzdn3gZFJvjhls-kp9z8f9zrx-XiKRyTlSqMcqxuWXFDdtqXXSHIamNVea9yBlTWQriyLIBCovOaSwcSPNWJ5k2MVgjSRrpKtL0kbluXFdPNw-n0Bw)
 >
+>Activity 1: Parameterised Blink Function Schematic:
+>
+>![ESP32-S3 connected to two LEDs through separate 220-ohm resistors, with LED 1 on GPIO 4 and LED 2 on GPIO 5. Both LED cathodes are connected to GND](image.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -60,7 +63,10 @@ voit setup() {
 
 void loop() {
 }
+
 ```
+
+**Corrected Version: https://wokwi.com/projects/482631951959708673**
 
 **Intended behaviour:** at startup, LED 1 blinks 6 times fast (150 ms), then LED 2 blinks 6 times noticeably slower.
 
@@ -90,8 +96,11 @@ A bench light should toggle on or off with a single press. The code below toggle
 
 > **Schematic:**
 >
-> Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zfZPLbtswEEV_JZg1FZB6OeGuTYrAaJsErbtpYQSURDlMKZHlI65j-N8LOiokGZKX0ozuuXdmtIdamYY5oCCUi0phSi9cZJ2vhAIEr9xYoVqgBEHLGg4Uvu4ulmp10bUCgtJw5ngFFGIc5xEhEUlX-IrilKbXlyS9-gkIvK5GTXGE8xVOaZZTEl-m10loKhQz1TI0cauTOLJJpEUZfJSq0arlrbNAf-1BhJ4fBBC4nQ6mjl8Cgr9ACcYIdkBzjMAoBxQjkKzgEih8Ty4elzcPgEAbpS3Q_WGeekAdqHyy17vC1JueJ3lHW-TvNDKF-_LplgxYUCqpDFAwvIIDgloKDbRm0vIBy-FngYuyZxluhXXKvAOztAMuJoDfRjj13FigJMOzrGSxqBQbsDZtl-sqO80VLwagu_vbeDzFaYAUdSYKNViUd0614yhJMhHl4-p-cnaFZOXvUPAytInWRV7PT7NJvbTcTCTMk46eziUk8wnXCLbC8ME1bp9K__a24TkgYEfDJ9vU4faD0aKv9ncVqh9C9T-_P7_t05_2NWnldqw8_vbziXK_2VB9nFPeNdvM6XSs3C9tynM_0bPKFS5Klvpz0yAj5ePvHF7fPS4fCJ7T5aJ-yWp5zvEZ3XQsu0ZQeutUc6MqDrT1UoZyuwEKzFRetEFTisIwI47bXiMojtKaGdcdxotvNDfHh8PhHw)
 >
+>Activity 2: Debounced Toggle Button Schematic:
+>
+>![ESP32-S3 connected to a push button on GPIO 4 using INPUT_PULLUP and an LED on GPIO 10 through a 220-ohm resistor, with the button and LED cathode connected to GND](image-1.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -123,6 +132,7 @@ void loop() {
   }
 }
 ```
+**Corrected Version: https://wokwi.com/projects/482633958354538497**
 
 **Intended behaviour:** the LED toggles exactly once per physical press, using settle-time debouncing (`lastButtonReading`/`buttonState`/`debounceStart`, `DEBOUNCE_TIME = 40`) instead of the raw read shown above.
 
@@ -155,8 +165,11 @@ A security node should sound an alert only when motion is detected **and** the s
 
 > **Schematic:**
 >
-> Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zjZTbbuIwEEB_pZrnUNm5cPHblq4qtLsUdWkfuqoqx3HAkMSp4ySFin9fmYJCoiTiEWZ8zszE4y8IpYqpBgJC6gETiuVCDzKdB0KCBQVXmZAJEGxBQmMOBP7sbmZyeXNKBQuY4lTzAAjYyB4OMB5gd4nGBLnEndxid_wKFuRpUEuyB2i4RB5xRgSNbzGyTZIvqQpmJolnqWMPMmeQCmbqYDJOZcITnQH59wXC5DxjsEDvUlPU8SRY8AkEI2TBDsgQWaCkBoIsiKjPIyDw17lZzKaPYEGqZJoB-Tp0Ww_WScTes8nOV-Gq8kX8ZBufbLhN9_vnPb5wAZORVEBA8QAOFoSRSIGENMr4hUujtUA-q1yKZyLTUn0LPfckHLUIn2o6uY4zINhDnS5nNAokvXCtknNfk2Zf9uhC9DC_t-tTbBdEIvSELy8-VK61TOqteKillbvlvHV2fkTZ1gTyyKSJRA_ytHuasZtHGVctHQ6dkx13dYiv6TC2P_YjVVaCVDS-lDNuaW8xe7oKj6izsT-zCl8w5hXfAnfUFNQ68F6uMvgTl4pQtEzozHftM39SH5BzDd-jCQ137PIK7Pe8MSN73Ka4e61dga1IDJIyLQre_cmTNMd-Hvc05KCOhtzuht4sKIXiF-9P-c7y_X7Fh2ABPV7Rxv6m5rUzdfpVtHpJTPSHiZ791YNTvn8khZNEZZ1cP_urQa522UQXXeRdXHo6devkak3baq52qJccIJ9RN--bBq6Rjw-4-fthMXvEqIvLRbjxwqiv4h6u24UtKBfeGtex1Tab8y_TaWMU1Tr2jiLeZiwZ7_vYD_P7BrtaxF52wYMVKrZ97MfnZfdAvC4wXX_yTanr4Gp7zfl5o-Rq1XpLLj9GO5ynfeRFd8HDOvbNApZnWsZTGXAgSR5FJpyszNOgglwk5lZEwldUieO-vlngH9EpVfq02ps8Trk6_jgc_gM)
 >
+>Activity 3: Armed PIR Alert Schematic:
+>
+>![ESP32-S3 connected to a PIR sensor on GPIO 3, an arm/disarm button on GPIO 4, an LED through a 220-ohm resistor on GPIO 10, and a passive buzzer on GPIO 6. All components share GND](image-2.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -167,14 +180,14 @@ A security node should sound an alert only when motion is detected **and** the s
 >
 > | Connection | Pin type | GPIO |
 > |---|---|---|
-> | PIR sensor OUT (PIR VCC → 3V3, GND → GND) | Digital input | GPIO 3 |
+> | PIR sensor OUT (PIR VCC → 3V3, GND → GND) | Digital input | GPIO 5 |
 > | Arm/disarm button (other leg → GND; uses `INPUT_PULLUP`) | Digital input | GPIO 4 |
 > | LED (through a 220 Ω resistor; LED cathode → GND) | Digital output | GPIO 10 |
 > | Passive buzzer + (buzzer − → GND) | Digital output (`tone()`) | GPIO 6 |
 
 **Buggy code (find and fix 4 bugs):**
 ```cpp
-const int pirPin = 3;
+const int pirPin = 5;
 const int armPin = 4;
 const int ledPin = 10;
 const int buzzerPin = 6;
@@ -201,6 +214,8 @@ void loop() {
 }
 ```
 The arm/disarm button is wired but not read anywhere yet. That's expected: wiring it into the code is part of the fix.
+
+**Corrected Version: https://wokwi.com/projects/482638722647213057**
 
 **Intended behaviour:** pressing the (debounced) arm button toggles `armed`. The alert fires only on a new PIR motion edge while `armed` is `true`. The alert is timed with `millis()`, not `delay()`, so the arm button keeps responding the whole time.
 
@@ -230,8 +245,11 @@ A workshop wants the minimum, maximum and average of ten potentiometer readings,
 
 > **Schematic:**
 >
-> _[Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.]_
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zfZJdb9owGIX_CjrXTmXjkIFvO6niogNpbJM2IRQch3pNYs92oBTx3yenVIGKcpm8x-c578cBpXF1HiCgTUikdrLVIfGhLbQBwVY5r00DwQiavFYQeNwPpmYxOElBIJ3KgyogMKTDLGEsYemCjgVNRTq5Y-n4NwhaW1yIhgnNFjQTKRM8uxuOvkTR2uSumEaR8pYPE88Tq2XMIU1tTaOa4CH-HKCj5gcDQdjbGKp7CYIXCEYpwR4iowTOBAhKUOVrVUHgOx_Mp_czEFhnrIc4HD-nHskJJFfj2k6ySdHzrAmqCdrUKij3xh3xNy4fv4MnZ-T5bMHOsDBPte-yUnokKCttIcq88uqM6qxUu80ZdSsl3_ITLj3h2JU--U_OLpu8Tth4s3mlWU_YNMWlfTq6Yv_w7esN-yXBTjt1tqndau_1v0kRryWP3csPU7UQYIi76Kt997E6j9V3fr-a3eqpHO2ey9dbzr8unLuzib8f5tMZ-8z2ZV3WLK9u2fIPgfthXgm8JJCtD6a-N4WCaNqqiuVmA4HcFa1u4plXeu1yp7vZLQnWnbvNXTiN-W9bW-W6j-PxPw)
 >
+>Activity 4: Single-Pass Min/Max/Average Scan Schematic:
+>
+>![ESP32-S3 connected to a potentiometer, with the middle wiper connected to GPIO 1, one outer leg connected to 3V3, and the other outer leg connected to GND.](image-3.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -273,6 +291,7 @@ void setup() {
 void loop() {
 }
 ```
+**Corrected Version: https://wokwi.com/projects/482641345121458177**
 
 **Intended behaviour:** all ten readings are stored inside the array bounds. `minVal` and `maxVal` hold the real minimum and maximum of the readings (a reading can never be below `0`, so starting `minVal` at `0` means it never changes). The average is a proper floating-point value, not rounded down to a whole number.
 
@@ -303,8 +322,11 @@ A control panel needs a 4-LED chase pattern driven entirely from one array. The 
 
 > **Schematic:**
 >
-> Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zlZZdb5swFIb_SnWuSWWD-Yjvpm6qon202rqbTVXlYCeQAKY2hCRV_vtEms2BgdtcJrbf57wvPgdeYCFVziqgkMpqEqcqrtNqoquapxIc2AilU1kAxQ4ULBdA4evuaiYfrk5bwYFYCVYJDhRc5AYTjCeYPKCIIkLJ9BqT6Bc4UJe8s8mdoPABhZQEFJFrN_TbTXPJFJ-1m4QuPXeivUmZxm0dscxLWYii0kB_v0Da7vmJwYFqV7ZFHU-CA1ugGCEHdkAD5ICSFVDkQMbmIgMKP7yr-9nNHThQKllqoC-HcerBOYHip1Axr3GF4WXiRAuDV5pLBnBfPn3EZyyIZSYVUFCCw8GBRZaWQBcs0-KMNX_eByyZWlieO8xyL2at-AJFurSwCBpmeRezENlXWcNtrGiYRS5miZzU5aYxLCV0qiupXoE-OQG9AeD3ziOTSa6BYh-NsgqieVoow1oWJ1-R3_flhmeg22-d2zEKwFhjvuNvmfHCITPuZWbwstywwreZQWNm3PeYWddhvH3O3zSDh8x4l5mZrpTPkshixnRS34z3HjPFZs88_uY1c_0hM-TCJ-NXHpsuLWbMCOqbIeNmHh1oUiXOxmrzRIJ1hBftJWDHjuu1VNkO8bb35mbVNHe7-qFd_cs3c7R52sp4XW-8rnL37OeesmmvdvV-TJkv9EYva1vNuKN8fHu0f9_ez-7ImOxa8igMe1GYhhyKwsxUexRki-fPRVe5e7YfhWlOaxSrJAgkwraaLVH4Y7K50hF3p11Z085DUZhXmTUK5CY8Xwdd5e7ZfhSmta1RFJWLA7S31WyJIhiTbfydJ5KkK2uGwVAU5gvCGgXXgfI3VVe5e_a_W_FvMFijCJsEaV3YarZEEXZlHx2Ia13J_EZyAbSos6xdLpZAgSlep0X70Zalc8VUehwujw7Mj9IlU9VpDq3qvBTq-ONw-AM)
 >
+>Activity 5: Array-Driven LED Chaser Schematic:
+>
+>![ESP32-S3 connected to four LEDs through separate 220-ohm resistors, with LED 1 on GPIO 4, LED 2 on GPIO 5, LED 3 on GPIO 6, and LED 4 on GPIO 7. All LED cathodes are connected to GND.](image-4.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -342,6 +364,7 @@ void loop() {
   run_chase(150);
 }
 ```
+**Corrected Version: https://wokwi.com/projects/482734598064945153**
 
 **Intended behaviour:** each LED lights in turn for `stepDelay` ms and turns off before the next one lights, cycling through all four with no array access out of bounds.
 
@@ -373,8 +396,11 @@ A bench monitor logs potentiometer readings as timestamped records and checks ea
 
 > **Schematic:**
 >
-> Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zjZVhb5swEIb_SnWfTWVjSIi_bd1URdvaaMs2aVNVOWASN4Bd25TQKv99gqYiRJD1I9z5ed8738ELpMrk3AEDqZwXSxOX0nnWlYlUgOBJGCtVAYwgKHgugMG3-mKulheHVEAQG8GdSICBj_2JR4hHgiWOGA5YMLskQfQHEJQ66SX5Hp62SZSF0eUsIE3SSnGTzJskYTX1PUs9LePGR6xyrQpROAvs7wvIJucnAQSu1o2p9iQg2AEjGCOogU0wAqMcMIwg4yuRAYMf9GIxv7oFBNoobYG97MdV9-ggFN9Xa46nm12np5UThZMqF06YV92QvuoG0Zvw7Eh5cbskR7KgNrltvWK8R5BmUgNLeWbFkerOlg8u2naqT3FMn-hBLjjIkYE66S9K-kUOK_ipSKNV1Smsi6SPD8MB_PXNp3fh6yQTj5Xr8Jk44KeTVzwZuqWvn3t4iFWmDDAwIoFRrc22KrMo7LSMsNI6Zfr1kOmA4PehqwnHL4bWO0KqcqBtUXhalz_tN85_T-MC7miw3RzNd-mcKvqlUDpQysflzWDvVhmPm0nSZdakycJ5pR7vpqzNOsFmoMLJYcxpMFYhHa_wDkEljTha4upeWptPOAcEvDV8snAaGJDG6KqLdovRRBdN9E2_29rqHvN4Syb6HPl3j9x-UZrX14v5LRnDFkn-mIjnc1h6Yrjbs7OGd9jHjzbtk7vBbs76J-RuxZrohzFyui3SsNz2yf2zX07I3ZCf9bzZVUnCs3OeyZkm4zGuDmxN8qjP7fbiP9xg1O5k82w2s3PY0xZ3uzDQiDsEcWmdyq9UIoAVZZY14WINDLhJSlk0v69Mrgw3sh38OwSrlq65cYcdeShzLUz7sN__Aw)
 >
+>Activity 6: Struct Log With Dictionary Threshold Lookup Schematic:
+>
+>![ESP32-S3 connected to a potentiometer on GPIO 1, a push button on GPIO 4 using INPUT_PULLUP, and an LED on GPIO 10 through a 220-ohm resistor. The potentiometer and LED share GND connections, and the button connects to GND.](image-5.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -438,6 +464,7 @@ void loop() {
   }
 }
 ```
+**Corrected Version: https://wokwi.com/projects/482737291421234177**
 
 **Intended behaviour:** the sketch compiles. A debounced log button press adds one record and moves it into ascending-timestamp order using the insertion step from Week 6. The alert LED lights only when the logged value is above a threshold that was actually *found*, never for an unknown sensor name.
 
@@ -471,8 +498,11 @@ The full Week 8 revision bench station (struct log, dictionary threshold, armed 
 
 > **Schematic:**
 >
-> Schematic image placeholder: draw this circuit in [Circuit Studio](https://circuit-studio.pages.dev/), then paste your exported schematic image here (Export → Schematic image) and add your share link (Export → Share link) below it.
+>[Finished Schematic](https://circuit-studio.pages.dev/#p=zrZdRb6M4FIX_SnWfyQhjIIS3bbuqot1No9lMV5pVVRkwiRsDjjEhSZX_vnKGqQMCJg_7mNj-zj3XN8fKB6SFzIiCEFihJjGTccXUpFRVwgqwYE9lyYocQmRBTjIKIfx1vJsXq7tmK1gQS0oUTSAEx3b8CUIT5K7sILTd0J19QW7wHSyoRNLa5Ezsqd7k-aEz_RLgy6aoIDKZ6020FNiZlHgiWKzriItMFDnNVQnhvx_A9J5vCCxQR6GLupwECw4QItu24Aihb1sgCwWhbQEnEeUQwt_4bjl_eAYLhCxECeHHeVj1bDVC8Vu9JvZ0czB6olA0V6zIqKLyh67nNbrBT-HZlfLyeYWuZKHYZOWlVts-W5ByJiBMCS_pleqhrN5VsDWq-zjGe9zI-Y0c6vGJXzBqm-xXcFKaBlFtFNZ50sZPvR780-LxJvwx4XRXK4PntMEHzg886rulP39v4SEueCEhBEkTGNTabOuKB57RkrRkpSpk2w-a9gh-7bsab_hi8PGAUF31tG2Gur6cabtxzi2Nc4nC7nZzNd-VUkXetuLhHiv3q0Vv7yJOYj1JouJ6G8vVpBLD3WRHuU5s2ePQb8bcc4cc4lscBvYWZ-lh3KHbN3z3q4XzPzhcu6cyrtMRh-7gHbq3OKxxFfGyunZ4OtHOOGKvLyzuv7fucMtyjSSxYns67Aj7Sjg46HHkzhq1aZ_a0-LRu8XQNLej2D9dhSDruHH6JnI5_3pTWByoR7AjWmnn7dsGjEDrSryXmxR4XWfvER9pkDPUIH-Y_2pBzSS9epjqN1aWmU8IWEAuI9p5RASEgPRFRmbVhL1eXerVn_rmJarfbBJvkS_GyP-0yJdXUn_9tJw_oyFsnmS7hJ7GsLhTsHk7Rgs-2I69K9M22YS1Put0yObZ0Ku_DZHTbZ561bZNbp_9o0M2wT1a8-ZQJwnhYzWjkSbbQ1zhlkeUBW2uyfpfcN3Bcv3NSW5mY9hui02-jzYi4rs45rs22UT3Lwr2hrBq55IdVmPYbsEmrkcLJkIEKe_-PD6TWJ9ddGfiMzZHySVl8nAcJS-HW-EPYdcO3s2cTRtrklaff3l46GbFZ1SOlryvqp3ap2Ps52-r4aKng7_pKM5P6XEM_LR47BRt0ren6FcL4qpURfZQJBTCvOJcL-dr_e7JpGK5_hfAWSSJZJesfbUgutAFkaqJ5fcqE1RePpzP_wE)
 >
+>Activity 7: Capstone Revision Bench Station Bug Hunt Schematic:
+>
+>![ESP32-S3 connected to a potentiometer, PIR sensor, two push buttons, an LED with a 220-ohm resistor, and a passive buzzer using the assigned GPIO pins.](image-6.png)
 > <details><summary>Schematic link</summary>
 >
 > [Open the example schematic in Circuit Studio]()
@@ -484,7 +514,7 @@ The full Week 8 revision bench station (struct log, dictionary threshold, armed 
 > | Connection | Pin type | GPIO |
 > |---|---|---|
 > | Potentiometer wiper (outer legs → 3V3 and GND) | Analog input (ADC) | GPIO 1 |
-> | PIR sensor OUT (PIR VCC → 3V3, GND → GND) | Digital input | GPIO 3 |
+> | PIR sensor OUT (PIR VCC → 3V3, GND → GND) | Digital input | GPIO 7 |
 > | Log button (other leg → GND; uses `INPUT_PULLUP`) | Digital input | GPIO 4 |
 > | Arm button (other leg → GND; uses `INPUT_PULLUP`) | Digital input | GPIO 5 |
 > | Alert LED (through a 220 Ω resistor; LED cathode → GND) | Digital output | GPIO 10 |
@@ -598,6 +628,7 @@ void loop() {
   delay(5);   // Bug 6
 }
 ```
+**Corrected Version: https://wokwi.com/projects/482739615838001153**
 
 **Intended behaviour:** the same as the Week 8 Activity Task 7 capstone. A debounced Log button adds a sorted struct record and alerts only on a real, checked threshold breach. A debounced Arm button toggles `armed`. The alert also fires on a new PIR motion edge *while* armed. The alert clears itself after `ALERT_DURATION` and can fire again on the next real event. Nothing in `loop()` blocks.
 
@@ -715,36 +746,36 @@ Answer these in your own words before moving on:
 
 1. You get a compile error with wording you've never seen before. What is your first step, and why does that step matter more than guessing at the fix?
    ```
-
+   My first step would be to identify the issue and understand what caused it. After that, I would search for a fix instead of guessing, because understanding the cause helps me find the correct solution and avoid creating more errors.
 
    ```
 
 2. Why does a logic error never produce an IDE error message, even though it's often harder to find than a compile error?
    ```
-
+   A logic error doesn't produce an IDE error message because the code is readable and can compile successfully. However, the logic behaves differently from what was intended making it harder to identify than a syntax error, which the IDE can usually detect and report.
 
    ```
 
 3. Explain why `raw / 4095` and `raw / 4095.0` give different results even though `raw` holds the same value in both.
    ```
-
+   The difference is that raw / 4095 gives a whole number result, so the decimal part is discarded. However, raw / 4095.0 gives a decimal result because the calculation uses a floating point division instead of integer division, allowing the decimal part to be kept.
 
    ```
 
 4. Describe a situation where `Serial.print()` tracing would find a bug that carefully re-reading the code would not.
    ```
-
+   Serial.print() is sometimes useful for finding bugs or errors that the IDE can't detect. For example, if a button creates multiple records from a single press, I could use Serial.print() to display readings and see if they are changing unexpectedly. This helps me to identify runtime problems that might not be obvious just by re-reading the code.
 
    ```
 
 5. Why is it good practice to delete `Serial.print()` debug lines once a bug is fixed, rather than leaving them commented out forever?
    ```
-
+   It is good practice to delete Serial.print() debugging lines once a bug is fixed because leaving them commented out can make the code messy and unorganised. If left active, they can produce unnecessary output in the Serial Monitor, removing them keeps the code cleaner and easier to read.
 
    ```
 
 6. In Task 7, the PIR alert bug (`motionNow && !lastMotionState || armed`) compiles and looks almost right at a glance. What about C++ operator precedence makes this bug easy to miss when reading?
    ```
-
+   C++ gives && higher priority than ||, so the condition is evaluated as (motionNow && !lastMotionState) || armed. This makes the bug easy to miss because the code compiles successfully, but the alert can trigger even when the intended conditions are not met.
 
    ```
